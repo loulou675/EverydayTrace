@@ -29,7 +29,8 @@ const ChartSound = (() => {
   async function build() {
     const out = new Tone.Gain(0).toDestination();
     const limiter = new Tone.Limiter(-3).connect(out);
-    const lowCut = new Tone.Filter(80, 'highpass').connect(limiter);
+    const musicBoost = new Tone.Gain(1.5).connect(limiter); // Giữ nhạc tranh cân bằng với nhạc nền.
+    const lowCut = new Tone.Filter(80, 'highpass').connect(musicBoost);
     const reverb = new Tone.Reverb({ decay: 5, wet: 0.4 }).connect(lowCut);
     await reverb.ready;
 

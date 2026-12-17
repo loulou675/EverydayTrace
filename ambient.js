@@ -16,7 +16,8 @@ const Ambient = (() => {
     const master = new Tone.Gain(0).toDestination();
     const mix = new Tone.Gain(mixLevel).connect(master);
     const limiter = new Tone.Limiter(-3).connect(mix);
-    const reverb = new Tone.Reverb({ decay: 7, wet: 0.45 }).connect(limiter);
+    const musicBoost = new Tone.Gain(1.5).connect(limiter); // Tăng nhạc nền trước limiter.
+    const reverb = new Tone.Reverb({ decay: 7, wet: 0.45 }).connect(musicBoost);
     await reverb.ready;
     const delay = new Tone.FeedbackDelay({ delayTime: '8n.', feedback: 0.4, wet: 0.35 }).connect(reverb);
     const bus = {};
